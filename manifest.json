@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Video Scrubber",
+  "version": "1.2.0",
+  "description": "Adds a draggable seek bar, playback speed control, and keyboard shortcuts to videos and Reels on Instagram web.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "src/speed.js",
+        "src/shortcuts.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
