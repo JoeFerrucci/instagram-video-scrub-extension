@@ -6,8 +6,9 @@
  *
  * - createStore(): one remembered speed for every video (chrome.storage.local,
  *   kept in sync across tabs).
- * - createMenu(root, store): the gear button and settings panel, rendered in
- *   content.js's Shadow DOM overlay and positioned by its frame loop.
+ * - createMenu(root, store, { togglePlay }): the play/pause and gear buttons
+ *   and the settings panel, rendered in content.js's Shadow DOM overlay and
+ *   positioned by its frame loop.
  */
 (() => {
   'use strict';
@@ -111,6 +112,10 @@
     gauge: svg('<path d="M20.46 8.92A9 9 0 1 1 16.5 4.21"/><path d="M12 12l4.2-4.2"/>'),
     chevronRight: svg('<path d="M9 6l6 6-6 6"/>', 20),
     chevronLeft: svg('<path d="M15 6l-6 6 6 6"/>', 22),
+    play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+      '<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+      '<rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>',
   };
 
   // ---- Styles -------------------------------------------------------------
@@ -131,7 +136,8 @@
     }
     .scrim.show { display: block; }
 
-    .gear {
+    .gear,
+    .play {
       position: fixed;
       left: 0;
       top: 0;
@@ -148,7 +154,9 @@
       -webkit-backdrop-filter: blur(16px);
       pointer-events: auto;
     }
-    .gear.show { display: flex; }
+    .gear.show,
+    .play.show { display: flex; }
+    .play svg { width: 14px; height: 14px; }
     .gear svg { width: 16px; height: 16px; transition: transform 250ms ease; }
     .gear[aria-expanded="true"] svg { transform: rotate(30deg); }
 
@@ -314,7 +322,7 @@
   ];
   const stop = (e) => e.stopPropagation();
 
-  function createMenu(root, store) {
+  function createMenu(root, store, { togglePlay }) {
     const style = document.createElement('style');
     style.textContent = STYLES;
 
@@ -327,6 +335,10 @@
     gear.setAttribute('aria-haspopup', 'true');
     gear.setAttribute('aria-expanded', 'false');
     gear.innerHTML = ICONS.gear;
+
+    const play = document.createElement('button');
+    play.className = 'play';
+    let playShowsPaused = null; // icon state last rendered
 
     const panel = document.createElement('div');
     panel.className = 'panel';
@@ -359,7 +371,7 @@
         </div>
       </div>`;
 
-    root.append(style, scrim, gear, panel);
+    root.append(style, scrim, play, gear, panel);
 
     const views = { main: panel.querySelector('.main'), speed: panel.querySelector('.speed') };
     const valueEl = panel.querySelector('.value');
@@ -376,6 +388,7 @@
     for (const type of STOP_EVENTS) {
       panel.addEventListener(type, stop);
       gear.addEventListener(type, stop);
+      play.addEventListener(type, stop);
       scrim.addEventListener(type, stop);
     }
 
@@ -438,6 +451,18 @@
 
     gear.addEventListener('click', () => (isOpen ? close() : open(gearVideo)));
     scrim.addEventListener('click', close);
+    play.addEventListener('click', () => {
+      if (!gearVideo) return;
+      togglePlay(gearVideo);
+      renderPlay(gearVideo.paused);
+    });
+
+    function renderPlay(paused) {
+      if (paused === playShowsPaused) return;
+      playShowsPaused = paused;
+      play.innerHTML = paused ? ICONS.play : ICONS.pause;
+      play.setAttribute('aria-label', paused ? 'Play' : 'Pause');
+    }
 
     panel.addEventListener('click', (e) => {
       const target = e.target.closest('button');
@@ -501,13 +526,14 @@
     // ---- Placement (called every frame by content.js)
 
     /**
-     * @param {HTMLVideoElement|null} video  video to show the gear for, or null to hide it
+     * @param {HTMLVideoElement|null} video  video to show the buttons for, or null to hide them
      * @param {DOMRect} rect                 the video's bounding rect
      * @param {DOMRect|null} muteRect         Instagram's mute button, if found
      */
     function place(video, rect, muteRect) {
       if (!video) {
         gear.classList.remove('show');
+        play.classList.remove('show');
         gearVideo = null;
         return;
       }
@@ -527,6 +553,9 @@
       }
       gear.classList.add('show');
       gear.style.transform = `translate(${gearLeft}px, ${gearTop}px)`;
+      renderPlay(video.paused);
+      play.classList.add('show');
+      play.style.transform = `translate(${gearLeft - GEAR_GAP - GEAR_SIZE}px, ${gearTop}px)`;
 
       if (!isOpen) return;
       scrim.style.left = `${rect.left}px`;

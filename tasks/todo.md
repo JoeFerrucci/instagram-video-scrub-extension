@@ -1,3 +1,16 @@
+# Play/pause button next to the gear
+
+- [x] speed.js: `.play` button (same blurred circle as the gear), 8px left of it, shown/hidden with it; icon + aria-label follow `video.paused` every frame
+- [x] content.js: pass `togglePlay` to createMenu (same path as `k`: Instagram's play layer, then media API fallback)
+- [x] README
+- [x] Verify: mock-page Playwright test
+
+## Review
+- Mock-page E2E 14/14 (unpacked extension): hidden until hover; 8px left of gear on the same row; Pause/Play icon + label track state; click pauses and plays, stays paused past the 500ms guard; `k` updates the icon; no clicks leak to the page; works with the speed menu open; hides when the pointer leaves; no console errors.
+- Not yet checked on real Instagram.
+
+---
+
 # Keyboard shortcuts + Shift+? help (v1.2)
 
 - [x] src/shortcuts.js: key handler (k, j/l, ,/. while paused, </>, 0..9, m, ?), editable/modifier guards

@@ -10,7 +10,7 @@
  * transparent tap-to-pause overlays can't cover it, and clicks on it never
  * reach Instagram's handlers (so scrubbing doesn't toggle pause or mute).
  *
- * The playback speed gear and menu (speed.js) and keyboard shortcuts
+ * The play/pause button, playback speed gear and menu (speed.js) and keyboard shortcuts
  * (shortcuts.js) load first and share the same overlay and frame loop.
  */
 (() => {
@@ -119,7 +119,7 @@
 
   const { createStore, createMenu, STEP: SPEED_STEP } = globalThis.IGScrubberSpeed;
   const speed = createStore();
-  const menu = createMenu(root, speed);
+  const menu = createMenu(root, speed, { togglePlay });
 
   /** Stories keep 1x: Instagram advances them on its own timer. */
   function applySpeed(video) {

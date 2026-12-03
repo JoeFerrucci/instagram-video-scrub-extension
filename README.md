@@ -6,6 +6,7 @@ A Chrome extension that adds a draggable seek bar and playback speed control to 
 - Drag or click anywhere on the bar to seek
 - Hover the bar to preview the time at the pointer
 - Shows how much of the video has buffered
+- Play/pause button next to the gear
 - Playback speed from 0.25x to 4x (gear button next to the mute button), remembered across videos and visits
 - YouTube-style keyboard shortcuts (press `?` to see them)
 - No network requests, no data collection
@@ -22,6 +23,8 @@ Works in other Chromium browsers (Edge, Brave, Arc) the same way.
 ## Usage
 
 A thin progress line sits along the bottom edge of each video. Hover the video to make it thicker, then drag or click it to seek. Clicking the bar doesn't pause or mute the video.
+
+Hovering a video also shows a play/pause button just left of the gear.
 
 To change speed, hover a video and click the gear next to the mute button, then **Playback speed**. Use the slider, the **-**/**+** buttons (0.25x steps), or a preset. The speed applies to every video and is remembered.
 
