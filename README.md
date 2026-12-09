@@ -11,7 +11,9 @@ A Chrome extension that adds a draggable seek bar and playback speed control to 
 - YouTube-style keyboard shortcuts (press `?` to see them)
 - No network requests, no data collection
 
-## Install (from source)
+## Install
+
+**[Add it from the Chrome Web Store](https://chromewebstore.google.com/detail/instagram-video-scrubber/fepokinlkaljihkhiipokadejomclaag)**, or install from source:
 
 1. Download or clone this repo.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
