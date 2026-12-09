@@ -2,6 +2,23 @@
 
 A Chrome extension that adds a draggable seek bar and playback speed control to videos on Instagram web. Instagram's site has no way to jump to a point in a video or Reel, or to change its speed; this adds both.
 
+## Get it on the Chrome Web Store
+
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/instagram-video-scrubber/fepokinlkaljihkhiipokadejomclaag"><img src="store-assets/1-scrub.png" width="720" alt="Instagram Video Scrubber: seek bar on an Instagram video" /></a>
+</p>
+
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/instagram-video-scrubber/fepokinlkaljihkhiipokadejomclaag"><img src="https://img.shields.io/badge/Add%20to%20Chrome-Free-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Add to Chrome, free" /></a>
+  <a href="https://chromewebstore.google.com/detail/instagram-video-scrubber/fepokinlkaljihkhiipokadejomclaag"><img src="https://img.shields.io/chrome-web-store/v/fepokinlkaljihkhiipokadejomclaag?style=for-the-badge&label=Chrome%20Web%20Store&color=34A853" alt="Chrome Web Store version" /></a>
+</p>
+
+<p align="center">
+  One click to install, updates automatically. Free, no account, and nothing leaves your browser.
+</p>
+
+## Features
+
 - Works on feed videos, Reels, and videos in post modals
 - Drag or click anywhere on the bar to seek
 - Hover the bar to preview the time at the pointer
@@ -11,7 +28,9 @@ A Chrome extension that adds a draggable seek bar and playback speed control to 
 - YouTube-style keyboard shortcuts (press `?` to see them)
 - No network requests, no data collection
 
-## Install (from source)
+## Install
+
+The easiest way is the [Chrome Web Store](https://chromewebstore.google.com/detail/instagram-video-scrubber/fepokinlkaljihkhiipokadejomclaag). To install from source instead:
 
 1. Download or clone this repo.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
